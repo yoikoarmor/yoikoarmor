@@ -14,7 +14,6 @@
 
 - QwenのLoRAによるプロンプト生成。Forge / Forge Neoへ統合。
 - 複数候補のプレビューと選択、VRAMに応じた重みの読み込み切り替え。
-- RTX 5090 / 32 GBでQwen3.5-9Bの生成時間を **10.09秒 → 3.58秒（約2.8倍）** に短縮した実機測定を公開。
 
 [GitHub](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [Hugging Face LoRA](https://huggingface.co/yoikoarmor/yoiko-Qwen3.5-9B-lora) · [GGUF](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF) · [技術解説](projects/forge.md)
 
@@ -68,7 +67,7 @@
 
 I am a computer engineering student interested in AI systems that support human decision-making. I build and evaluate local LLM workflows, creator tools, game-playing agents, and applied ML experiments.
 
-- **[Forge prompt generation](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko):** LoRA-based candidate generation and human selection, with a reported 10.09 s to 3.58 s generation benchmark on an RTX 5090.
+- **[Forge prompt generation](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko):** LoRA-based candidate generation and human selection.
 - **[Prompt Ledger](https://github.com/yoikoarmor/prompt-ledger):** local metadata processing and embedding-based prompt comparison.
 - **[Reversi AI](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/):** interactive game AI demo and controlled evaluation.
 - **[Orbital Commons](https://github.com/yoikoarmor/orbital-commons-play):** a released space logistics simulation.
