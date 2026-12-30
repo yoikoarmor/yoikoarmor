@@ -1,75 +1,69 @@
-# yoikoarmor
+# 〈表示名〉
 
-**AI Engineering · Applied Machine Learning · Human-in-the-loop Systems**
+〈専攻・関心のある分野〉を学んでいます。
 
-使う人の判断を支えるAIを作っています。モデルの学習・推論だけでなく、使えるUIへの組み込み、評価、再現性まで一貫して取り組んでいます。
+〈誰がどんな場面で判断に迷うのか、そのときに役立つものをどう作っているか。〉
 
-[English](#english) · [Hugging Face](https://huggingface.co/yoikoarmor) · [Kaggle](https://www.kaggle.com/yoikoarmor) · [note](https://note.com/yoikoarmor)
+[English](#english)　·　[代表作](#代表作)　·　[実験と評価](projects/experiments.md)　·　[活動記録](#活動記録)
 
-## Selected Projects
+## 代表作
 
-### 01 | Forge向け LLMプロンプト生成拡張
+### [〈作品名 A〉](projects/project-01.md)
 
-画像生成を行う人が候補を比較し、元の指定を残したまま選べる制作支援ツール。
+〈誰が何を見比べ、何を選べるようになるか。〉
 
-- QwenのLoRAによるプロンプト生成。Forge / Forge Neoへ統合。
-- 複数候補のプレビューと選択、VRAMに応じた重みの読み込み切り替え。
+- **担当**　〈個人・チームの別と、自分が作った機能〉
+- **使用技術**　〈主要な技術を2〜3個〉
+- **成果**　〈公開したものや、使い方が変わった具体例〉
 
-[GitHub](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [Hugging Face LoRA](https://huggingface.co/yoikoarmor/yoiko-Qwen3.5-9B-lora) · [GGUF](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF) · [技術解説](projects/forge.md)
+[使い方と実装を見る →](projects/project-01.md)
+<!-- 公開デモや配布ページへのリンクを追加。 -->
 
-### 02 | Prompt Ledger
+### [〈作品名 B〉](projects/project-02.md)
 
-生成画像のメタデータからプロンプトを整理するローカルアプリ。Positive / Negativeを別々に埋め込み比較し、重複・除外条件を判定します。GUI・CLI・JSON APIで同じ判定を使用。
+〈どんな作業に手間がかかり、どう解決したか。〉
 
-[GitHub](https://github.com/yoikoarmor/prompt-ledger) · [設計・評価](projects/prompt-ledger.md)
+- **担当**　〈自分が決めた仕様と実装範囲〉
+- **使用技術**　〈設計の要になった技術〉
+- **成果**　〈条件を揃えて確認した結果〉
 
-### 03 | Reversi AI
+[設計と検証を読む →](projects/project-02.md)
 
-ゲームAIの探索と意思決定を比較する研究デモ。人が探索AIと対戦できます。対戦実験では、開始局面と先後を揃えた条件で改善を評価しました。
+### [〈作品名 C〉](projects/project-03.md)
 
-[ブラウザで遊ぶ](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/) · [実験概要](projects/reversi.md)
+〈操作すると何が起きるのか、試せる場面を一つ。〉
 
-### 04 | Orbital Commons
+- **担当**　〈自分が制作した部分〉
+- **使用技術**　〈制作に使った技術〉
+- **成果**　〈公開した版で体験できること〉
 
-宇宙都市建設・惑星間輸送のシミュレーション。Windows向けプレイ版V2.2を公開。36天体、60件の依頼、段階的なチュートリアルを収録。
+[制作記録を見る →](projects/project-03.md)
 
-[リリースと画面](https://github.com/yoikoarmor/orbital-commons-play) · [紹介動画](https://youtu.be/PcQEuAFy1Vk)
+## 研究・実験
 
-## Machine Learning / Kaggle
+**〈検証した問い〉**
 
-| 競技・テーマ | 主な取り組み |
-| --- | --- |
-| NVIDIA Nemotron Model Reasoning Challenge | **Bronze Medal** |
-| Biohub | グラフ構造の予測・候補辺の再評価（Public LB 0.93649、最終順位とは別） |
-| Pokémon TCG | LSTMによる行動評価、合法手制約、探索との比較 · [Notebook](https://www.kaggle.com/code/yoikoarmor/pokemon-tcg-gen0-lstm-pipeline-ja) |
-| Name That LLM | テキスト分類、埋め込み・追加学習データ・検証設計を比較（自己ベスト Public LB 0.741） |
+〈何を比べ、どんな結果が出て、どう判断したか。〉
 
-[実験と評価の方針](projects/experiments.md) · [Kaggleプロフィール](https://www.kaggle.com/yoikoarmor)
+[比較条件と結果を見る →](projects/experiments.md)
 
-## Technical Interests
+## 活動記録
 
-| 領域 | 使用技術・関心 |
-| --- | --- |
-| LLM / ML | Python, PyTorch, Transformers, LoRA/PEFT, 量子化, Embedding |
-| Decision-making | 強化学習、探索（MCTS等）、Policy / Value、制約付き最適化 |
-| Inference | CUDA、ローカルLLM、VRAM管理、性能計測 |
-| Product | Gradio、Web UI、FastAPI、SQLite、Git、テスト・ドキュメント |
+| 時期 | 活動 | 公開資料 |
+| --- | --- | --- |
+| 〈年月〉 | 〈作品の公開・更新〉 | 〈リリース〉 |
+| 〈年月〉 | 〈研究発表・競技での実績〉 | 〈発表資料・公式結果〉 |
 
-## 開発で大事にしていること
-
-- 使う人が候補を見比べ、最終判断をできる設計にする。
-- 変更前のベースラインを残し、評価条件を揃えて比較する。
-- 成功した結果だけでなく、採用しなかった案や実験の限界も記録する。
-
----
+<!-- 公開できる項目だけを新しい順に並べ、資料名をリンクにする。 -->
 
 ## English
 
-I am a computer engineering student interested in AI systems that support human decision-making. I build and evaluate local LLM workflows, creator tools, game-playing agents, and applied ML experiments.
+〈Display name〉 · 〈What you study and who uses your work.〉
 
-- **[Forge prompt generation](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko):** LoRA-based candidate generation and human selection.
-- **[Prompt Ledger](https://github.com/yoikoarmor/prompt-ledger):** local metadata processing and embedding-based prompt comparison.
-- **[Reversi AI](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/):** interactive game AI demo and controlled evaluation.
-- **[Orbital Commons](https://github.com/yoikoarmor/orbital-commons-play):** a released space logistics simulation.
+- [〈Project A〉](projects/project-01.md) — 〈What the user can do.〉
+- [〈Project B〉](projects/project-02.md) — 〈A design decision and its effect.〉
+- [〈Project C〉](projects/project-03.md) — 〈What readers can try.〉
 
-[Kaggle](https://www.kaggle.com/yoikoarmor) · [Hugging Face](https://huggingface.co/yoikoarmor)
+[Experiments and results](projects/experiments.md)
+
+<!-- Add public profile links here. -->
