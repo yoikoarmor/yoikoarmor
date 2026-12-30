@@ -1,69 +1,40 @@
-# 〈表示名〉
+# yoikoarmor
 
-〈専攻・関心のある分野〉を学んでいます。
+画像生成ツールとゲームを作っています。画像生成では、AIの提案を人が見比べ、元の指定を残したまま使いたい案を選べるようにしています。
 
-〈誰がどんな場面で判断に迷うのか、そのときに役立つものをどう作っているか。〉
-
-[English](#english)　·　[代表作](#代表作)　·　[実験と評価](projects/experiments.md)　·　[活動記録](#活動記録)
+[English](#english) · [Hugging Face](https://huggingface.co/yoikoarmor) · [note](https://note.com/yoikoarmor) · [Kaggle](https://www.kaggle.com/yoikoarmor)
 
 ## 代表作
 
-### [〈作品名 A〉](projects/project-01.md)
+### [Forge向けプロンプト生成拡張](projects/project-01.md)
 
-〈誰が何を見比べ、何を選べるようになるか。〉
+画像のイメージを入力すると、LLMが複数のプロンプトを提案します。生成する前に候補を見比べ、一つを固定して元の指定と組み合わせられます。
 
-- **担当**　〈個人・チームの別と、自分が作った機能〉
-- **使用技術**　〈主要な技術を2〜3個〉
-- **成果**　〈公開したものや、使い方が変わった具体例〉
+[拡張を試す](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [候補選択と推論制御の設計](projects/project-01.md) · [配布モデル](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF)
 
-[使い方と実装を見る →](projects/project-01.md)
-<!-- 公開デモや配布ページへのリンクを追加。 -->
+### [Prompt Ledger](projects/project-02.md)
 
-### [〈作品名 B〉](projects/project-02.md)
+生成履歴を整理するローカルアプリです。描きたいものと除外したいものを別々に比較し、両方が似ている組を重複と判定します。
 
-〈どんな作業に手間がかかり、どう解決したか。〉
+[実装を見る](https://github.com/yoikoarmor/prompt-ledger) · [判定例と設計](projects/project-02.md)
 
-- **担当**　〈自分が決めた仕様と実装範囲〉
-- **使用技術**　〈設計の要になった技術〉
-- **成果**　〈条件を揃えて確認した結果〉
+### [Orbital Commons](projects/project-03.md)
 
-[設計と検証を読む →](projects/project-02.md)
+宇宙都市をつくり、惑星間の輸送網を組むシミュレーションです。36天体を舞台に、60件の依頼を収録したWindows版を日本語と英語で公開しました。
 
-### [〈作品名 C〉](projects/project-03.md)
+[Windows版を入手](https://github.com/yoikoarmor/orbital-commons-play) · [動画を見る](https://youtu.be/PcQEuAFy1Vk) · [プレイの流れ](projects/project-03.md)
 
-〈操作すると何が起きるのか、試せる場面を一つ。〉
+## ゲームAIの評価
 
-- **担当**　〈自分が制作した部分〉
-- **使用技術**　〈制作に使った技術〉
-- **成果**　〈公開した版で体験できること〉
+リバーシの探索を変えると、同じ開始局面で対戦結果はどう変わるか。32局面で先後を入れ替え、64対局で比較しました。
 
-[制作記録を見る →](projects/project-03.md)
-
-## 研究・実験
-
-**〈検証した問い〉**
-
-〈何を比べ、どんな結果が出て、どう判断したか。〉
-
-[比較条件と結果を見る →](projects/experiments.md)
-
-## 活動記録
-
-| 時期 | 活動 | 公開資料 |
-| --- | --- | --- |
-| 〈年月〉 | 〈作品の公開・更新〉 | 〈リリース〉 |
-| 〈年月〉 | 〈研究発表・競技での実績〉 | 〈発表資料・公式結果〉 |
-
-<!-- 公開できる項目だけを新しい順に並べ、資料名をリンクにする。 -->
+[ブラウザで対戦する](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/) · [実験の条件と結果](projects/experiments.md)
 
 ## English
 
-〈Display name〉 · 〈What you study and who uses your work.〉
+I build tools for image generation and games. In my creative tools, people can compare suggestions, keep their original instructions, and decide what to use.
 
-- [〈Project A〉](projects/project-01.md) — 〈What the user can do.〉
-- [〈Project B〉](projects/project-02.md) — 〈A design decision and its effect.〉
-- [〈Project C〉](projects/project-03.md) — 〈What readers can try.〉
-
-[Experiments and results](projects/experiments.md)
-
-<!-- Add public profile links here. -->
+- [Forge extension](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) — Preview multiple prompts and pin one before generating an image.
+- [Prompt Ledger](https://github.com/yoikoarmor/prompt-ledger) — Compare positive and negative prompts separately to organize image metadata locally.
+- [Orbital Commons](https://github.com/yoikoarmor/orbital-commons-play) — Build cities and plan shipments across 36 celestial bodies in a bilingual Windows game.
+- [Reversi AI](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/) — Play in the browser or read about the [64-game comparison](projects/experiments.md).
