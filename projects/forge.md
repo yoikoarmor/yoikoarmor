@@ -28,14 +28,12 @@ flowchart LR
 
 | 項目 | 結果 |
 | --- | --- |
-| Qwen3.5-9B生成時間 | 約10.09秒 → 3.58秒 |
-| 計測環境 | RTX 5090 / VRAM 32 GB |
 | GGUFモデル | Q4_K_MをHugging Faceに公開 |
 | 量子化後の限定比較 | 20入力の最初の生成トークンでTop-1一致18/20、Top-5集合一致9/20 |
 
-時間短縮は公開README記載の実機ベンチマークであり、重みの精度とLoRAのマージ方式を変えた比較です。どちらの変更が単独で効いたか、画像生成全体が何倍速くなるかはこの測定だけでは判断できません。また、量子化の一致率は全応答や生成画像の一致を意味しません。
+量子化の一致率は全応答や生成画像の一致を意味しません。
 
-- [公開実装・測定](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko)
+- [公開実装](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko)
 - [GGUFモデルカード・評価条件](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF#limited-next-token-comparison-20-inputs)
 
 ## 次の評価
