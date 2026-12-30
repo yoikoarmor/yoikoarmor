@@ -1,40 +1,63 @@
 # yoikoarmor
 
-画像生成ツールとゲームを作っています。画像生成では、AIの提案を人が見比べ、元の指定を残したまま使いたい案を選べるようにしています。
+日本語の依頼から画像生成用のプロンプトを作る言語モデルを開発しています。学習例を集めてモデルを調整し、生成した候補を人が選べるところまで実装しました。ほかに、オセロAIの開発やKaggleにも取り組んでいます。
 
-[English](#english) · [Hugging Face](https://huggingface.co/yoikoarmor) · [note](https://note.com/yoikoarmor) · [Kaggle](https://www.kaggle.com/yoikoarmor)
+[English](#english) · [モデルとツール](#画像生成) · [ゲームAI](#ゲームai) · [Kaggle](#kaggle) · [活動先](#活動先)
 
-## 代表作
+## 画像生成
 
-### [Forge向けプロンプト生成拡張](projects/project-01.md)
+### [日本語から画像生成プロンプトを作るLLM](projects/prompt-model.md)
 
-画像のイメージを入力すると、LLMが複数のプロンプトを提案します。生成する前に候補を見比べ、一つを固定して元の指定と組み合わせられます。
+生成履歴から作った学習候補の約3分の1に、`fox` という単語が入っていました。**狐を指定したときには特徴を残し、指定しなかったときには余計な耳や尻尾を足さない**ために、学習データを7通りに変えて出力を見比べました。
 
-[拡張を試す](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [候補選択と推論制御の設計](projects/project-01.md) · [配布モデル](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF)
+[GGUFを入手](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF) · [データ作成と評価](projects/prompt-model.md) · [実験記事](https://note.com/yoikoarmor/n/nd8856c29867d)
 
-### [Prompt Ledger](projects/project-02.md)
+### [Stable Diffusion Forge向け拡張](projects/forge.md)
 
-生成履歴を整理するローカルアプリです。描きたいものと除外したいものを別々に比較し、両方が似ている組を重複と判定します。
+LLMが提案した候補を画像生成前に見比べ、気に入った案を固定できます。元のプロンプトも残せるので、構図を指定したまま背景の表現だけを試せます。
 
-[実装を見る](https://github.com/yoikoarmor/prompt-ledger) · [判定例と設計](projects/project-02.md)
+[GitHub](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [使い方](https://note.com/yoikoarmor/n/nfa682c31e319) · [AIハーネスの設計と推論の高速化](projects/forge.md)
 
-### [Orbital Commons](projects/project-03.md)
+### [Prompt Ledger](https://github.com/yoikoarmor/prompt-ledger)
 
-宇宙都市をつくり、惑星間の輸送網を組むシミュレーションです。36天体を舞台に、60件の依頼を収録したWindows版を日本語と英語で公開しました。
+画像の生成履歴から、似たプロンプトを探すローカルアプリです。描きたいものと除外したいものを別々に比較し、両方が似ている組を重複と判定します。[判定方法](projects/prompt-ledger.md)
 
-[Windows版を入手](https://github.com/yoikoarmor/orbital-commons-play) · [動画を見る](https://youtu.be/PcQEuAFy1Vk) · [プレイの流れ](projects/project-03.md)
+### [yoiko_style_model](https://civitai.red/models/2015124/yoikostylemodel?modelVersionId=2793016)
 
-## ゲームAIの評価
+自分で生成した画像を使い、Illustrious系の画像生成モデルを好みの画風に寄せる追加学習を行いました。Civitaiでチェックポイントを公開しています。
 
-リバーシの探索を変えると、同じ開始局面で対戦結果はどう変わるか。32局面で先後を入れ替え、64対局で比較しました。
+## ゲームAI
 
-[ブラウザで対戦する](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/) · [実験の条件と結果](projects/experiments.md)
+### オセロAI
+
+盤面を評価するモデルとモンテカルロ木探索を組み合わせました。自作AIが11対41から逆転した一局を含め、GPT・Claude・Geminiとの16局を棋譜から振り返りました。
+
+[ブラウザで対戦](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/) · [GPT・Claude・Geminiとの対局を読む](https://note.com/yoikoarmor/n/n954fa4c965f3) · [評価条件と結果](projects/reversi.md)
+
+### Orbital Commons｜実験で作ったAIを使ったゲーム
+
+[GitHub](https://github.com/yoikoarmor/orbital-commons-play) · [YouTube](https://youtu.be/PcQEuAFy1Vk)
+
+## Kaggle
+
+| 競技 | 取り組み | 公開Notebook |
+| --- | --- | --- |
+| Pokémon TCG | LSTMで対戦中の行動を選ぶエージェントを作り、提出前の検証手順をまとめました。 | [初期解法](https://www.kaggle.com/code/yoikoarmor/pokemon-tcg-gen0-lstm-pipeline-ja) |
+| NVIDIA Nemotron | 自作データと公開データを試し、推論過程を小型モデルに学ばせる知識蒸留に取り組みました。 | [学習コード](https://www.kaggle.com/code/yoikoarmor/nvidia-nemotron-1/notebook?scriptVersionId=317531255) |
+| Biohub | 細胞の動きを追跡する公開手法に、自分で学習したモデルを組み合わせました。 | [実験コード](https://www.kaggle.com/code/yoikoarmor/biohub-b2-frame-flow-2x2-v1-t4x2?scriptVersionId=345013544) |
+
+[各コンペで試したことと、次に変えたいこと](projects/kaggle.md)
+
+## 活動先
+
+[GitHub](https://github.com/yoikoarmor) · [Hugging Face](https://huggingface.co/yoikoarmor) · [Kaggle](https://www.kaggle.com/yoikoarmor) · [note](https://note.com/yoikoarmor) · [Civitai](https://civitai.com/user/ARMOR_AI) · [X](https://x.com/yoikoarmor) · [Twitch](https://www.twitch.tv/yoikoarmor) · [Linktree](https://linktr.ee/yoikoarmor)
 
 ## English
 
-I build tools for image generation and games. In my creative tools, people can compare suggestions, keep their original instructions, and decide what to use.
+I fine-tune language models for image prompting and build tools that let people choose which suggestions to use. I also develop game AI and compete on Kaggle.
 
-- [Forge extension](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) — Preview multiple prompts and pin one before generating an image.
-- [Prompt Ledger](https://github.com/yoikoarmor/prompt-ledger) — Compare positive and negative prompts separately to organize image metadata locally.
-- [Orbital Commons](https://github.com/yoikoarmor/orbital-commons-play) — Build cities and plan shipments across 36 celestial bodies in a bilingual Windows game.
-- [Reversi AI](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/) — Play in the browser or read about the [64-game comparison](projects/experiments.md).
+- [Prompt generation](projects/prompt-model.md) — I trained seven LoRA adapters to see how the mix of training examples affects what the model adds to a prompt.
+- [Forge extension](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) — Compare candidates and pin one while keeping your original prompt.
+- [Prompt Ledger](https://github.com/yoikoarmor/prompt-ledger) — Find similar prompt pairs in local image metadata.
+- [Reversi AI](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/) — Play against a search-based agent or [read the match analysis](https://note.com/yoikoarmor/n/n954fa4c965f3).
+- [Kaggle experiments](projects/kaggle.md) — Game agents, reasoning models and cell tracking.

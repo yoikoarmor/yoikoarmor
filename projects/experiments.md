@@ -1,6 +1,6 @@
 # リバーシAIの探索をどう比べたか
 
-[← プロフィール](../README.md) · [ブラウザで対戦](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/)
+[← オセロAI](reversi.md) · [ブラウザで対戦](https://reversi-ai-research-demo.yoikoarmor.chatgpt.site/)
 
 ## 同じ局面で先後を入れ替える
 
