@@ -2,8 +2,6 @@
 
 [← ポートフォリオ](../README.md) · [Kaggleプロフィール](https://www.kaggle.com/yoikoarmor)
 
-順位は本人申告です。Pokémon TCGとBiohubは大会途中の順位、NVIDIA Nemotronは最終成績です。
-
 ## Pokémon TCG｜LSTMによる行動選択
 
 強化学習に初めて取り組んだ大会です。対戦環境に合わせて想定する相手を選び、実験計画を立てました。大会中に一時 **上位5％** に入りました。
