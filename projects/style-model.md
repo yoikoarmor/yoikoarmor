@@ -1,6 +1,6 @@
 # yoiko_style_model｜画像のタッチを整えるモデル
 
-[← その他の実績](../README.md#その他の実績) · [Forgeでプロンプトを選ぶ](forge.md)
+[← 分野別の実績](../README.md#分野別の実績) · [Forgeでプロンプトを選ぶ](forge.md)
 
 自分で生成した画像を使い、線の形や細部の描き込みを好みの画風に寄せました。Civitaiで **V2.2(BETA-style)** を公開しています。Forgeのチェックポイント欄で選んで使える **Illustrious系の画像生成モデル** です。
 
