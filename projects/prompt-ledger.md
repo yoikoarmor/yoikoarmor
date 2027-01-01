@@ -1,6 +1,6 @@
 # Prompt Ledger
 
-[← 画像生成](../README.md#画像生成) · [公開実装](https://github.com/yoikoarmor/prompt-ledger)
+[← 画像生成](../README.md#1-画像生成プロンプトを作るllmとforge拡張) · [公開実装](https://github.com/yoikoarmor/prompt-ledger)
 
 生成した画像の履歴を整理するローカルアプリです。描く内容（Positive）が同じでも、除外する内容（Negative）が大きく違う場合は、両方の組を残せます。
 
