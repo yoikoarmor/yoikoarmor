@@ -16,6 +16,16 @@
 
 初期の公開Notebookでは、学習済みLSTMに盤面と履歴を入力し、ルール上選べる手から次の行動を決定します。提出ファイルの作成と対戦環境での動作確認の手順を掲載しています。
 
+### 盤面の記憶と行動候補を結び付ける
+
+![対戦状態をLSTMで更新し、残差接続を通した盤面情報を価値と方策に分け、合法な候補を方策側で評価する構造](../assets/diagrams/tcg-agent.png)
+
+**初期の提出版（Gen0）** では、盤面全体と選べる行動を別々のネットワークで数値に変換します。前の手から持ち越した記憶と、今の盤面の両方を使います。
+
+1. **状態を更新する**　盤面の特徴をLSTMに入力し、前回の内部状態を更新します。図の下を通る線は、今の盤面の特徴をLSTMの出力に直接足す残差接続です。
+2. **盤面と手を評価する**　Valueは局面全体の評価です。Policyでは、各候補の特徴と盤面の情報を組み合わせ、ルール上選べる行動ごとに点数を付けます。
+3. **手を選ぶ**　通常の単一選択では、戦術上の補正を反映して候補を選びます。複数選択や未対応の場面では、ルールベースの処理に切り替えます。
+
 [初期の提出パイプライン](https://www.kaggle.com/code/yoikoarmor/pokemon-tcg-gen0-lstm-pipeline-ja)
 
 ## NVIDIA Nemotron｜推論過程の知識蒸留
@@ -24,13 +34,33 @@
 
 最終解法では、教師モデルが答えを導く過程を小型モデルに学ばせる知識蒸留を採用しました。公開Notebookには、学習済みのLoRAを読み込んで教師ありの追加学習を行う手順を掲載しています。
 
-[公開Notebook](https://www.kaggle.com/code/yoikoarmor/nvidia-nemotron-1/notebook?scriptVersionId=317531255) · [大会のリーダーボード](https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge/leaderboard)
+### 公開Notebookで使ったモデルの構造
+
+![左は系列の状態を更新するMamba-2、中央は過去の語を参照するAttention、右は入力に応じて専門家を選ぶMoE。独立した3種類の構成要素を示す](../assets/diagrams/nemotron.png)
+
+公開Notebookで使ったのは **NVIDIA Nemotron 3 Nano 30B A3B** です。Mamba-2が23層、Attentionが6層、MoEが23層で、計52層あります。図は、異なる役割を持つ3種類の層を横に並べたものです。
+
+- **Mamba-2** は、前のトークンまでに読み取った情報を状態として持ち、次の入力で更新します。
+- **Attention** は、問題文や既に書いた推論の中から、今の計算に関係する箇所を参照します。
+- **MoE** は、入力に応じて処理を担当するネットワークを選びます。各MoE層では、128個の候補から6個を選び、共通の1個も使います。図の分岐は一部を抜き出しています。
+
+**解答を作る流れ**　問題文をトークンに分け、52層のネットワークに通します。次のトークンを選んで末尾に加え、この処理を繰り返して解答を組み立てます。教師モデルの役割は学習例を作るところまでです。推論時は小型モデルが単独で解答します。
+
+[ベースモデルの構成](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16) · [公開Notebook](https://www.kaggle.com/code/yoikoarmor/nvidia-nemotron-1/notebook?scriptVersionId=317531255) · [大会のリーダーボード](https://www.kaggle.com/competitions/nvidia-nemotron-model-reasoning-challenge/leaderboard)
 
 ## Biohub｜連続画像での細胞追跡
 
 顕微鏡で撮影した連続画像の中で、同じ細胞を追跡する課題です。画像を見て追跡の誤りを調べ、公開解法に自作モデルを追加しました。
 
 公開Notebookでは、`Division Veto` で細胞の分裂判定を再評価し、`B2 Frame Flow` で前後の画像に写る細胞の対応付けを見直しました。どちらも私が学習させ、Kaggleに `yoikoarmor` 名義で登録したモデルです。
+
+### 自作モデルが返す2種類のスコア
+
+![特徴ベクトルの重み付き和にバイアスを加え、シグモイド関数で0から1のスコアに変換するロジスティック回帰の模式図](../assets/diagrams/tracking-scores.png)
+
+図は自作モデル2つに共通する **ロジスティック回帰** の部分です。左の棒は特徴量の例です。モデルごとに入力項目と重みは異なります。
+
+候補ごとの特徴量を入力し、モデルが重み付きの合計にバイアスを加えます。その値をシグモイド関数で0〜1のスコアに変えます。`Division Veto` は分裂判定の見直し、`B2 Frame Flow` は追跡先の再評価に使います。最後に判定を反映した追跡結果を提出形式にまとめます。
 
 [公開Notebook](https://www.kaggle.com/code/yoikoarmor/biohub-b2-frame-flow-2x2-v1-t4x2?scriptVersionId=345013544) · [大会の課題](https://www.kaggle.com/competitions/biohub-cell-tracking-during-development) · [使用したモデルとデータ](https://www.kaggle.com/code/yoikoarmor/biohub-b2-frame-flow-2x2-v1-t4x2/input?scriptVersionId=345013544)
 

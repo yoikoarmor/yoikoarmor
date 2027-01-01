@@ -4,15 +4,35 @@
 
 日本語で「夕暮れの港」と入力すると、Stable Diffusion向けの英語のプロンプトを提案するモデルです。教師データに含まれる題材の頻度を集計し、学習データの構成ごとに生成結果を比較しました。
 
+## プロンプト生成LLMの構造と出力の流れ
+
+![候補生成LLMの構造。Gated DeltaNetを3層、Attentionを1層の順に8回重ね、次のトークンを予測する](../assets/diagrams/prompt-decoder.png)
+
+配布用の **Qwen3.5-9B** では、文章を処理する層が32層あります。緑の **Gated DeltaNet** は、これまでに読んだ内容を内部状態にまとめ、新しい語を読むたびに更新します。青の **Gated Attention** は、前に出たどの語を参照するかを計算します。緑3層と青1層を1組として8回繰り返す構成です。図では各層のフィードフォワード処理を省略しています。
+
+1. **入力**　「夕暮れの港」をトークンという小さな単位に分け、それぞれをベクトルに変換します。
+2. **推論**　32層を通った出力から、LM Headが次のトークンのスコアを計算します。選んだトークンを末尾に追加し、終了するまで繰り返します。
+3. **出力**　`harbor at sunset, lighthouse, fishing boats` のような英語の文を返します。[Forge拡張](forge.md) で候補を選び、[画像生成モデル](style-model.md) に渡します。
+
+[ベースモデルの構成](https://huggingface.co/Qwen/Qwen3.5-9B) · [配布版の入出力仕様](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF)
+
 ## 第2版｜少数の見本から学習例を200件追加
 
 既存の依頼文とプロンプトの組を数件ずつQwen3.5-27Bに見せ、同じ形式の例を生成させました。この方法（few-shot prompting）で200件を追加し、Qwen3.5-9BをLoRA（Low-Rank Adaptation）でファインチューニングしました。
+
+見本から新しい組を作った [Qwen3.5-27B](https://huggingface.co/Qwen/Qwen3.5-27B) は、9B版と同じ4層の組を16回重ねた64層のモデルです。このモデルで作った例を、Forgeで使う Qwen3.5-9B の学習データに加えました。
 
 公開物は2種類です。元のモデルに追加して使う[LoRAアダプター](https://huggingface.co/yoikoarmor/yoiko-Qwen3.5-9B-lora)と、重みを統合してからQ4_K_M形式に量子化した[GGUF](https://huggingface.co/yoikoarmor/yoiko-img-prompt-gen-qwen3.5-9b-Q4_K_M)を配布しています。
 
 ## 第3版｜生成履歴から依頼文と回答を作る
 
 画像生成時に保存された英語のプロンプトを学習用の回答にしました。以前の学習例400件を見本に、ローカル環境で `Qwen3.8-Flash-Next` を使って依頼文を生成しました。第7案で依頼文を作り直す際も同じモデルを使いました。
+
+![生成画像から英語のプロンプトを取り出し、ローカルLLMで対になる依頼文を作成。利用時とは入出力が逆になる](../assets/diagrams/request-builder.png)
+
+**ここでは、モデルを使うときと入力・出力が逆になります。** 画像のメタデータから英語の回答を取り出し、それに対応する日本語の依頼文を作ります。画像そのものをLLMに入力する必要はありません。
+
+[Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next) では、Gated DeltaNetがそれまでの情報を更新し、Qwen Sparse Attention（QSA）が文章の一部をブロック単位で選んで参照します。図ではこの2つを抜き出しました。実際のモデルは、各層で処理を担当するネットワークを選ぶMoEも備えています。
 
 | 工程 | 残った件数 |
 | --- | ---: |
