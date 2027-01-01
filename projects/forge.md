@@ -4,6 +4,18 @@
 
 LLMへの依頼文と、画像生成に使う固定プロンプトを別々の欄で管理するForge拡張です。
 
+## 公開したバージョンと対応モデル
+
+高校時代の第1版は独立したアプリでした。Forge拡張では、画像を作る画面の中で候補を選び、もとの指定と組み合わせられるようにしました。
+
+| Forge拡張の更新 | 使えるようにしたもの |
+| --- | --- |
+| [v0.2.0-beta.1](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko/releases/tag/v0.2.0-beta.1) | Qwen2.5-7B-Instructと、そのモデル向けのLoRAを自動で取得する機能 |
+| [GGUF対応](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko/commit/e86695a) | [第2版のQwen3.5-9B](https://huggingface.co/yoikoarmor/yoiko-img-prompt-gen-qwen3.5-9b-Q4_K_M) などをGGUF形式で読み込む機能 |
+| [第7案の設定を追加](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko/commit/63370b9) | [第3版の公開モデル](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF) を選択するための設定 |
+
+[プロンプト生成モデルの開発記録](prompt-model.md)では、高校時代のアプリから第3版まで、どのように学習データを増やしたかをまとめています。
+
 ## 依頼文から画像を作るまで
 
 ![Forgeの処理の流れ。日本語の依頼からLLMが候補を作り、人が1件を選ぶと、画像生成モデルが選択した内容を使って描画する](../assets/diagrams/forge-pipeline.png)

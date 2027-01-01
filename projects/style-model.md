@@ -1,31 +1,32 @@
-# yoiko_style_model｜画像のタッチを整えるモデル
+# yoiko_style_model
 
-[← 分野別の実績](../README.md#分野別の実績) · [Forgeでプロンプトを選ぶ](forge.md)
+[← 分野別の実績](../README.md#分野別の実績) · [Forge拡張](forge.md)
 
-自分で生成した画像を使い、線の形や細部の描き込みを好みの画風に寄せました。Civitaiで **V2.2(BETA-style)** を公開しています。Forgeのチェックポイント欄で選んで使える **Illustrious系の画像生成モデル** です。
+私が開発した画像生成モデルの中で、代表作の一つが **yoiko_style_model** です。自分で生成した画像を使ってIllustrious系のモデルをファインチューニングし、線の形や細部の描き込みを自分の好みに寄せました。
 
-## 「夕暮れの港」を描くときの流れ
+![yoiko_style_modelの配布画面。V2.2(BETA-style)を選択した状態で、赤い髪の人物を描いた2枚の作例が並ぶ](../assets/images/yoiko-style-model.png)
 
-[プロンプト生成LLM](prompt-model.md) は「夕暮れの港」を `harbor at sunset, lighthouse, fishing boats` のような英語のプロンプトに変えます。その文から絵を作るのが `yoiko_style_model` です。英語のプロンプトを直接入力しても使えます。
+画像はCivitaiで `V2.2(BETA-style)` を選んだときの配布画面です。左の作例では顔にかかる細い髪の線、右の作例では袖のひだや椅子の装飾に注目してみてください。
 
-![2つのテキストエンコーダーが描画条件を作り、U-Netでノイズを繰り返し取り除き、VAEで港の絵に戻すSDXLの構造](../assets/diagrams/sdxl.png)
+上部のタブから、公開した各バージョンを選べます。公開後はユーザーから寄せられた意見をもとに、線の出方や描き込みを調整することもありました。
 
-1. **言葉を読み取る**　CLIP-LとOpenCLIP bigGが同じ文を読み、港、灯台、夕焼けといった指定を数値に変えます。
-2. **ノイズから形を作る**　U-Netが文章の情報と現在の状態からノイズを予測し、サンプラーが画像の圧縮表現を少しずつ更新します。図の下側のオレンジの矢印は、この繰り返しです。
-3. **色と形を画像に戻す**　最後にVAEのデコーダーが、圧縮表現からピクセルの色を復元します。
+> [!WARNING]
+> NSFWの画像も生成物としてある可能性があるため職場などでの閲覧はお勧めできません。
 
-図はSDXLの構成を簡略化したものです。右端の港は構造を説明するために描いたイラストで、実際の出力例は配布ページで確認できます。
+[モデルページ](https://civitai.red/models/2015124/yoikostylemodel) · [画像にある V2.2(BETA-style) の配布ページ](https://civitai.red/models/2015124/yoikostylemodel?modelVersionId=2793016)
 
-## 配布版を試す
+## v1.0の作例を募るコンペを主催
 
-Forgeでチェックポイントを選び、モデルカードの指定語 `yoiko_line-shape` を描きたい内容に添えます。シード、解像度、プロンプトをそろえてチェックポイントだけを替えると、線や陰影の違いを比べられます。
+自分のプロンプトだけで試していると、普段描かない題材で何が起こるか分かりません。そこで、参加者それぞれのプロンプトで `yoiko_style_model v1.0` を使い、**モデルの長所と短所が分かる作例**を募集しました。
 
-```text
-yoiko_line-shape, harbor at sunset, lighthouse, fishing boats
-```
+当時は出力が安定しないこともあり、どんな指定でうまく描けて、どんな指定で崩れるのか、両方のフィードバックが欲しいと思っていました。題材は自由にし、**最高品質の作例も、うまくいかなかった作例も同等に評価する**と募集ページに書きました。
 
-**[Civitaiで V2.2(BETA-style) の作例と配布ファイルを見る](https://civitai.com/models/2015124/yoikostylemodel?modelVersionId=2793016)**
+[当時のコンペティションの募集ページ](https://civitai.red/bounties/9945/yoikostylemodels-publish-test-bounty) · [受賞作品の発表記事](https://civitai.red/articles/21655/yoikostylemodels-publish-test-bountys-award)
 
-Civitaiでは配布ページに成人向けの設定が付いています。
+## 今振り返って思うこと
 
-[Illustriousのモデルカード](https://huggingface.co/OnomaAIResearch/Illustrious-XL-v1.0) · [SDXLの構成](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/model_index.json)
+参加してくださった方の中には、画像生成モデルの使い方がものすごく上手な方がいました。自分で作ったモデルでも、こんな絵が出せるのかと、主催した私自身も勉強になりました。
+
+今振り返ると、私にとってはKaggleよりも難しかったのかもしれません。線を細かく描き込んだほうが好きな人もいれば、もっとすっきりした絵が好きな人もいます。自分では良くなったと思っても、使う人にとってもそうなのか、明確な正解がありませんでした。私自身、Kaggleのトップ層でもないので断定はできませんが、両方に取り組んでみてそう感じました。
+
+ChatGPTをきっかけにAIに興味を持った私にとって、画像生成モデルを自分で調整し、公開して、使ってくれた方の意見をもとにまた手を加えたことは、AI開発の大きな第一歩になりました。
