@@ -18,7 +18,7 @@ ChatGPTをきっかけにAIに興味を持ち、画像生成モデルの調整�
 - **モデルの比較**　学習候補7,120件の約3分の1に `fox` が含まれていたため、学習データの構成を7通りに変えて Qwen3.5-9B を追加学習しました。3種類の依頼で計21件の画像を見比べると、「女性狐」を指定しても狐の特徴が弱まる案がありました。 [比較結果](projects/prompt-model.md) · [作例を見る](https://note.com/yoikoarmor/n/nd8856c29867d)
 - **Forge拡張**　複数の候補を見比べて1件を固定し、元の構図や除外する要素の指定を残せます。GPUメモリが限られる環境向けに、画像生成モデルを一時的にメインメモリへ移す処理も実装しました。 [処理の流れとメモリ管理](projects/forge.md)
 
-[モデルを入手（GGUF）](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF) · [Forge拡張のGitHub](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [導入手順](https://note.com/yoikoarmor/n/nfa682c31e319)
+[モデルを入手（GGUF）](https://huggingface.co/yoikoarmor/Qwen3.5-9B-yoiko-img-prompt-gen-instruct-7-Q4_K_M-GGUF) · [Forge拡張のGitHub](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [紹介記事(導入手順)](https://note.com/yoikoarmor/n/nfa682c31e319)
 
 ### 2. オセロAI
 

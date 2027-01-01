@@ -1,6 +1,6 @@
 # Forge向けプロンプト生成拡張
 
-[← ポートフォリオ](../README.md) · [GitHub](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [導入記事](https://note.com/yoikoarmor/n/nfa682c31e319)
+[← ポートフォリオ](../README.md) · [GitHub](https://github.com/yoikoarmor/sd-forge-llm-prompt-gen-yoiko) · [紹介記事(導入手順)](https://note.com/yoikoarmor/n/nfa682c31e319)
 
 LLMへの依頼文と、画像生成に使う固定プロンプトを別々の欄で管理するForge拡張です。
 
